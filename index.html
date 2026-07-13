@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiến độ Thực tập cuối khóa — Đợt 4 NH 2025–2026 | HUB</title>
+<meta name="description" content="Sơ đồ Gantt theo dõi tiến độ học phần Thực tập cuối khóa, chương trình tiếng Anh bán phần, ngành Tài chính – Ngân hàng, Đợt 4 năm học 2025–2026, Trường Đại học Ngân hàng TP.HCM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1F3864;
+    --navy-deep:#152947;
+    --ink:#22293a;
+    --muted:#5d6577;
+    --paper:#f7f8fb;
+    --card:#ffffff;
+    --line:#dfe4ee;
+    --gold:#C9A227;
+    --gold-soft:#f4ead0;
+    --done:#2e7d4f;
+    --done-bg:#e2f2e8;
+    --active:#C9A227;
+    --active-bg:#fbf3dd;
+    --upcoming:#7c8499;
+    --upcoming-bg:#eef0f5;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Be Vietnam Pro',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    font-size:15px;
+  }
+  a{color:var(--navy)}
+
+  /* ===== Header ===== */
+  header{
+    background:linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 62%,#2a4a80 100%);
+    color:#fff;
+    padding:34px 20px 30px;
+    border-bottom:4px solid var(--gold);
+  }
+  .wrap{max-width:1100px;margin:0 auto}
+  .eyebrow{
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:#d8c88f;font-weight:600;margin-bottom:10px;
+  }
+  header h1{
+    font-family:'Lora',serif;font-weight:700;
+    font-size:clamp(22px,3.4vw,32px);line-height:1.25;max-width:820px;
+  }
+  header .sub{margin-top:10px;color:#c9d3e6;font-size:14px;max-width:780px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .meta-chip{
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.22);
+    border-radius:999px;padding:5px 14px;font-size:12.5px;color:#e8edf7;
+  }
+  .meta-chip b{color:#fff;font-weight:600}
+
+  /* ===== Status band ===== */
+  .band{
+    max-width:1100px;margin:-1px auto 0;padding:0 20px;
+  }
+  .band-inner{
+    background:var(--card);border:1px solid var(--line);border-top:none;
+    border-radius:0 0 var(--radius) var(--radius);
+    display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:0;
+  }
+  .band-cell{padding:16px 20px;border-right:1px solid var(--line)}
+  .band-cell:last-child{border-right:none}
+  .band-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;margin-bottom:6px}
+  .band-value{font-size:15px;font-weight:600;color:var(--navy)}
+  .band-value small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}
+  .progress-track{height:9px;background:var(--upcoming-bg);border-radius:99px;overflow:hidden;margin-top:8px}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--navy),var(--gold));border-radius:99px;width:0;transition:width 1.2s ease}
+
+  /* ===== Sections ===== */
+  section{max-width:1100px;margin:34px auto 0;padding:0 20px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .sec-head h2{font-family:'Lora',serif;font-size:21px;color:var(--navy);font-weight:700}
+  .sec-head p{color:var(--muted);font-size:13.5px}
+
+  /* ===== Legend ===== */
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;font-size:12.5px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .dot.done{background:var(--done)}
+  .dot.active{background:var(--active)}
+  .dot.up{background:var(--upcoming)}
+  .dot.today{width:3px;height:14px;border-radius:2px;background:#c0392b}
+
+  /* ===== Gantt ===== */
+  .gantt-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow-x:auto;box-shadow:0 1px 3px rgba(31,56,100,.06);
+  }
+  .gantt{min-width:860px;position:relative;padding:0 0 6px}
+  .g-months{
+    display:flex;border-bottom:2px solid var(--navy);
+    margin-left:var(--label-w);position:relative;
+  }
+  :root{--label-w:300px}
+  .g-month{
+    font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--navy);padding:10px 0 8px;text-align:center;
+    border-left:1px solid var(--line);
+  }
+  .g-month:first-child{border-left:none}
+  .g-body{position:relative}
+  .g-grid{
+    position:absolute;top:0;bottom:0;left:var(--label-w);right:0;
+    display:flex;pointer-events:none;
+  }
+  .g-grid i{border-left:1px dashed #e7eaf2;flex:none}
+  .g-grid i:first-child{border-left:none}
+  .g-row{
+    display:flex;align-items:stretch;border-bottom:1px solid #eef1f6;position:relative;
+  }
+  .g-row:nth-child(even){background:#fafbfd}
+  .g-row:last-child{border-bottom:none}
+  .g-label{
+    flex:0 0 var(--label-w);width:var(--label-w);padding:11px 14px;
+    border-right:1px solid var(--line);
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .g-num{
+    font-family:'Lora',serif;font-weight:600;color:var(--gold);
+    font-size:13px;flex:none;padding-top:1px;min-width:20px;
+  }
+  .g-name{font-size:13px;font-weight:500;line-height:1.4}
+  .g-name small{display:block;color:var(--muted);font-weight:400;font-size:11.5px;margin-top:2px}
+  .g-track{flex:1;position:relative;min-height:52px}
+  .g-bar{
+    position:absolute;top:50%;transform:translateY(-50%);
+    height:18px;border-radius:5px;min-width:8px;
+    display:flex;align-items:center;
+    font-size:10.5px;font-weight:600;color:#fff;
+    padding:0 7px;white-space:nowrap;overflow:hidden;
+    box-shadow:0 1px 2px rgba(0,0,0,.12);
+  }
+  .g-bar.done{background:var(--done)}
+  .g-bar.active{background:var(--active);color:#3c2f05;outline:2px solid rgba(201,162,39,.35);outline-offset:2px}
+  .g-bar.up{background:var(--upcoming)}
+  .g-bar.milestone{
+    width:16px;height:16px;min-width:16px;border-radius:4px;transform:translateY(-50%) rotate(45deg);
+    padding:0;
+  }
+  .today-line{
+    position:absolute;top:0;bottom:0;width:2px;background:#c0392b;z-index:5;
+  }
+  .today-flag{
+    position:absolute;top:-2px;transform:translateX(-50%);
+    background:#c0392b;color:#fff;font-size:10px;font-weight:600;
+    padding:2px 8px;border-radius:99px;white-space:nowrap;z-index:6;
+  }
+
+  /* ===== Milestone table ===== */
+  .tbl-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto;box-shadow:0 1px 3px rgba(31,56,100,.06)}
+  table{width:100%;border-collapse:collapse;min-width:760px}
+  th{
+    background:var(--navy);color:#fff;text-align:left;
+    font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+    padding:11px 14px;font-weight:600;
+  }
+  td{padding:11px 14px;border-bottom:1px solid #eef1f6;font-size:13.5px;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:#fafbfd}
+  .pill{
+    display:inline-block;font-size:11px;font-weight:600;border-radius:99px;
+    padding:3px 10px;white-space:nowrap;
+  }
+  .pill.done{background:var(--done-bg);color:var(--done)}
+  .pill.active{background:var(--active-bg);color:#8a6d0e}
+  .pill.up{background:var(--upcoming-bg);color:var(--upcoming)}
+  .who{font-size:12px;color:var(--muted)}
+
+  /* ===== Students ===== */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .stu{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:0 1px 3px rgba(31,56,100,.06);
+    border-top:3px solid var(--gold);
+  }
+  .stu h3{font-family:'Lora',serif;color:var(--navy);font-size:16.5px;margin-bottom:4px}
+  .stu .mssv{font-size:12px;color:var(--muted);margin-bottom:10px}
+  .stu p{font-size:13px;margin-bottom:4px}
+  .stu p b{color:var(--navy);font-weight:600}
+
+  /* ===== Notes ===== */
+  .note{
+    background:var(--gold-soft);border:1px solid #e4d5a5;border-radius:var(--radius);
+    padding:14px 18px;font-size:13.5px;color:#5a4a12;
+  }
+
+  footer{
+    max-width:1100px;margin:42px auto 0;padding:22px 20px 34px;
+    border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;
+  }
+  footer b{color:var(--navy)}
+
+  @media (max-width:760px){
+    :root{--label-w:190px}
+    .band-inner{grid-template-columns:1fr}
+    .band-cell{border-right:none;border-bottom:1px solid var(--line)}
+    .band-cell:last-child{border-bottom:none}
+    .g-name small{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .progress-fill{transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Trường Đại học Ngân hàng TP. Hồ Chí Minh · Chương trình tiếng Anh bán phần</div>
+    <h1>Tiến độ Thực tập cuối khóa — Ngành Tài chính – Ngân hàng, Đợt 4 NH 2025–2026</h1>
+    <p class="sub">Theo Quyết định số 2267/QĐ-ĐHNH ngày 07/7/2026 của Hiệu trưởng và Phụ lục cập nhật thời gian học phần Báo cáo thực tập (22/6/2026). Thời gian thực tập: <b>12 tuần, từ 06/07/2026 đến 26/09/2026</b>.</p>
+    <div class="meta-row">
+      <span class="meta-chip">GVHD: <b>PGS.TS Nguyễn Hoàng Chung</b></span>
+      <span class="meta-chip">Số sinh viên toàn đợt: <b>166</b></span>
+      <span class="meta-chip">Hình thức: <b>Chính quy · Tiếng Anh bán phần</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="band-inner">
+    <div class="band-cell">
+      <div class="band-label">Tiến độ 12 tuần thực tập (06/07 → 26/09)</div>
+      <div class="band-value" id="pct-text">—</div>
+      <div class="progress-track"><div class="progress-fill" id="pct-bar"></div></div>
+    </div>
+    <div class="band-cell">
+      <div class="band-label">Giai đoạn hiện tại</div>
+      <div class="band-value" id="phase-now">—<small id="phase-now-sub"></small></div>
+    </div>
+    <div class="band-cell">
+      <div class="band-label">Hạn chót gần nhất</div>
+      <div class="band-value" id="next-deadline">—<small id="next-deadline-sub"></small></div>
+    </div>
+  </div>
+</div>
+
+<section id="gantt-sec">
+  <div class="sec-head">
+    <h2>Sơ đồ Gantt toàn đợt</h2>
+    <p>Trạng thái cập nhật tự động theo ngày truy cập trang.</p>
+  </div>
+  <div class="legend">
+    <span><i class="dot done"></i>Hoàn thành</span>
+    <span><i class="dot active"></i>Đang diễn ra</span>
+    <span><i class="dot up"></i>Sắp tới</span>
+    <span><i class="dot today"></i>Hôm nay</span>
+  </div>
+  <div class="gantt-card">
+    <div class="gantt" id="gantt">
+      <div class="g-months" id="g-months"></div>
+      <div class="g-body" id="g-body">
+        <div class="g-grid" id="g-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Chi tiết các mốc theo Phụ lục</h2>
+  </div>
+  <div class="tbl-card">
+    <table id="tbl">
+      <thead>
+        <tr><th style="width:36px">Stt</th><th>Nội dung</th><th>Đơn vị thực hiện</th><th>Thời gian</th><th>Trạng thái</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Sinh viên do PGS.TS Nguyễn Hoàng Chung hướng dẫn</h2>
+    <p>Trích Danh sách kèm QĐ 2267/QĐ-ĐHNH.</p>
+  </div>
+  <div class="cards">
+    <div class="stu">
+      <h3>Đỗ Minh Hiền</h3>
+      <div class="mssv">MSSV 050611230356 · Lớp HQ11-BAF02 · TC-NH</div>
+      <p><b>Đơn vị thực tập:</b> Ngân hàng TMCP Đầu tư và Phát triển Việt Nam (BIDV) — Chi nhánh Đông Sài Gòn</p>
+    </div>
+    <div class="stu">
+      <h3>Đoàn Ngọc Minh Khôi</h3>
+      <div class="mssv">MSSV 050611230510 · Lớp HQ11-BAF04 · TC-NH</div>
+      <p><b>Đơn vị thực tập:</b> Ngân hàng TMCP Phát triển TP.HCM (HDBank) — Chi nhánh Sài Gòn</p>
+    </div>
+    <div class="stu">
+      <h3>Tạ Nguyễn Yến Nhi</h3>
+      <div class="mssv">MSSV 050611230895 · Lớp HQ11-BAF06 · TC-NH</div>
+      <p><b>Đơn vị thực tập:</b> Ngân hàng TMCP Quân Đội (MB) — Chi nhánh Sở Giao Dịch 2</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="note">
+    <b>Lưu ý cho sinh viên:</b> nộp báo cáo thực tập từ <b>28/09/2026 đến 17g00 ngày 30/09/2026</b>. Trong thời gian thực tập, sinh viên giữ liên lạc định kỳ với giảng viên hướng dẫn, tuân thủ nội quy đơn vị thực tập và Quy chế tổ chức, quản lý đào tạo trình độ đại học của Trường.
+  </div>
+</section>
+
+<footer>
+  <div><b>Căn cứ:</b> Quyết định số 2267/QĐ-ĐHNH ngày 07/7/2026 của Hiệu trưởng Trường Đại học Ngân hàng TP.HCM; Phụ lục cập nhật thời gian học phần Báo cáo thực tập Đợt 4 NH 2025–2026 (22/6/2026).</div>
+  <div style="margin-top:6px">Trang theo dõi nội bộ do giảng viên hướng dẫn lập, phục vụ sinh viên tra cứu tiến độ. Mốc thời gian chính thức căn cứ văn bản của Trường.</div>
+</footer>
+
+<script>
+(function(){
+  // ---- Dữ liệu mốc thời gian (theo Phụ lục) ----
+  // start/end dạng 'YYYY-MM-DD'. milestone=true: mốc điểm (deadline đơn).
+  var NOTICE = '2026-06-01'; // quy ước hiển thị cho các mốc "từ lúc ra thông báo"
+  var TASKS = [
+    {stt:'1',  name:'Đăng ký học phần thực tập trên cổng HUB online', who:'Sinh viên', time:'Từ khi ra thông báo đến hết 10/06/2026', start:NOTICE, end:'2026-06-10'},
+    {stt:'2',  name:'Xét điều kiện thực tập của sinh viên đăng ký', who:'Cán bộ quản lý', time:'Đến hết 26/06/2026', start:'2026-06-11', end:'2026-06-26'},
+    {stt:'3',  name:'Nhận “Giấy giới thiệu đi thực tập”', who:'Ban QL CLC · Sinh viên', time:'Đến 17g00 ngày 24/06/2026', start:NOTICE, end:'2026-06-24'},
+    {stt:'3b', name:'Sinh viên tự liên hệ chỗ thực tập', who:'Sinh viên', time:'Đến hết 26/06/2026', start:NOTICE, end:'2026-06-26'},
+    {stt:'4',  name:'Buổi hướng dẫn thực hiện học phần thực tập', who:'Ban QL CLC · SV · Khoa quản lý', time:'Đến 26/06/2026', start:NOTICE, end:'2026-06-26'},
+    {stt:'5',  name:'Đóng học phí học phần thực tập cuối khóa', who:'Sinh viên', time:'Đến 26/06/2026', start:NOTICE, end:'2026-06-26'},
+    {stt:'6',  name:'Nộp giấy xác nhận đồng ý thực tập + minh chứng học phí', who:'Ban QL CLC · Sinh viên', time:'Trước 26/06/2026', start:NOTICE, end:'2026-06-26'},
+    {stt:'7',  name:'Đăng ký trường hỗ trợ tìm chỗ thực tập (online)', who:'Ban QL CLC · Sinh viên', time:'Đến 17g00 ngày 26/06/2026', start:NOTICE, end:'2026-06-26'},
+    {stt:'8',  name:'Công bố danh sách SV và giảng viên hướng dẫn', who:'Ban QL CLC · SV · Khoa quản lý', time:'Trước 03/07/2026', start:'2026-06-27', end:'2026-07-03', milestone:true},
+    {stt:'9',  name:'Sinh viên thực tập tại đơn vị (12 tuần)', who:'Sinh viên', time:'06/07/2026 → 26/09/2026', start:'2026-07-06', end:'2026-09-26', main:true},
+    {stt:'10', name:'Nộp báo cáo thực tập', who:'Ban QL CLC · SV · Khoa quản lý', time:'28/09 → 17g00 ngày 30/09/2026', start:'2026-09-28', end:'2026-09-30'},
+    {stt:'11', name:'GVHD nộp phiếu chấm', who:'Giảng viên · Ban QL CLC', time:'01/10 → 17g00 ngày 05/10/2026', start:'2026-10-01', end:'2026-10-05'},
+    {stt:'12', name:'Giảng viên chấm tay 2 nộp phiếu chấm', who:'Giảng viên · Ban QL CLC', time:'08/10 → 17g00 ngày 12/10/2026', start:'2026-10-08', end:'2026-10-12'}
+  ];
+
+  var CHART_START = new Date('2026-06-01T00:00:00');
+  var CHART_END   = new Date('2026-10-17T23:59:59');
+  var SPAN = CHART_END - CHART_START;
+
+  function d(s){ return new Date(s + 'T00:00:00'); }
+  function dEnd(s){ return new Date(s + 'T23:59:59'); }
+  function pct(date){ return Math.min(100, Math.max(0, (date - CHART_START) / SPAN * 100)); }
+  function fmt(s){ var p = s.split('-'); return p[2] + '/' + p[1]; }
+
+  var now = new Date();
+
+  function statusOf(t){
+    if (now > dEnd(t.end)) return 'done';
+    if (now >= d(t.start)) return 'active';
+    return 'up';
+  }
+  var LABELS = {done:'Hoàn thành', active:'Đang diễn ra', up:'Sắp tới'};
+
+  // ---- Tháng ----
+  var months = [
+    {label:'Tháng 6/2026', s:'2026-06-01', e:'2026-06-30'},
+    {label:'Tháng 7/2026', s:'2026-07-01', e:'2026-07-31'},
+    {label:'Tháng 8/2026', s:'2026-08-01', e:'2026-08-31'},
+    {label:'Tháng 9/2026', s:'2026-09-01', e:'2026-09-30'},
+    {label:'Tháng 10',     s:'2026-10-01', e:'2026-10-17'}
+  ];
+  var mRow = document.getElementById('g-months');
+  var grid = document.getElementById('g-grid');
+  months.forEach(function(m){
+    var w = (dEnd(m.e) - d(m.s)) / SPAN * 100;
+    var el = document.createElement('div');
+    el.className = 'g-month';
+    el.style.width = w + '%';
+    el.textContent = m.label;
+    mRow.appendChild(el);
+    var g = document.createElement('i');
+    g.style.width = w + '%';
+    grid.appendChild(g);
+  });
+
+  // ---- Hàng Gantt ----
+  var body = document.getElementById('g-body');
+  TASKS.forEach(function(t){
+    var st = statusOf(t);
+    var row = document.createElement('div');
+    row.className = 'g-row';
+    var left = pct(d(t.start));
+    var width = Math.max(0.9, pct(dEnd(t.end)) - left);
+    var barLabel = (t.main ? '12 tuần · ' : '') + fmt(t.start) + '–' + fmt(t.end);
+    row.innerHTML =
+      '<div class="g-label"><span class="g-num">' + t.stt + '</span>' +
+      '<span class="g-name">' + t.name + '<small>' + t.who + '</small></span></div>' +
+      '<div class="g-track"><div class="g-bar ' + st + '" style="left:' + left + '%;width:' + width + '%" title="' + t.time + '">' +
+      (width > 9 ? barLabel : '') + '</div></div>';
+    body.appendChild(row);
+  });
+
+  // ---- Vạch "hôm nay" ----
+  if (now >= CHART_START && now <= CHART_END){
+    var x = pct(now);
+    var line = document.createElement('div');
+    line.className = 'today-line';
+    line.style.left = 'calc(var(--label-w) + (100% - var(--label-w)) * ' + (x/100) + ')';
+    body.appendChild(line);
+    var flag = document.createElement('div');
+    flag.className = 'today-flag';
+    flag.style.left = 'calc(var(--label-w) + (100% - var(--label-w)) * ' + (x/100) + ')';
+    flag.textContent = 'Hôm nay ' + now.getDate() + '/' + (now.getMonth()+1);
+    mRow.appendChild(flag);
+  }
+
+  // ---- Bảng chi tiết ----
+  var tb = document.querySelector('#tbl tbody');
+  TASKS.forEach(function(t){
+    var st = statusOf(t);
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td>' + t.stt + '</td>' +
+      '<td>' + t.name + '</td>' +
+      '<td class="who">' + t.who + '</td>' +
+      '<td>' + t.time + '</td>' +
+      '<td><span class="pill ' + st + '">' + LABELS[st] + '</span></td>';
+    tb.appendChild(tr);
+  });
+
+  // ---- Băng trạng thái trên cùng ----
+  var iStart = d('2026-07-06'), iEnd = dEnd('2026-09-26');
+  var pctEl = document.getElementById('pct-text'), bar = document.getElementById('pct-bar');
+  var p;
+  if (now < iStart){
+    p = 0;
+    var daysTo = Math.ceil((iStart - now) / 86400000);
+    pctEl.textContent = 'Chưa bắt đầu — còn ' + daysTo + ' ngày đến 06/07/2026';
+  } else if (now > iEnd){
+    p = 100;
+    pctEl.textContent = 'Đã kết thúc 12 tuần thực tập (26/09/2026)';
+  } else {
+    p = (now - iStart) / (iEnd - iStart) * 100;
+    var week = Math.min(12, Math.floor((now - iStart) / (7 * 86400000)) + 1);
+    pctEl.textContent = 'Tuần ' + week + '/12 — hoàn thành ' + p.toFixed(0) + '%';
+  }
+  requestAnimationFrame(function(){ bar.style.width = p + '%'; });
+
+  // Giai đoạn hiện tại: ưu tiên nhiệm vụ đang diễn ra có stt lớn nhất
+  var current = null;
+  TASKS.forEach(function(t){ if (statusOf(t) === 'active') current = t; });
+  var phaseEl = document.getElementById('phase-now');
+  var phaseSub = document.getElementById('phase-now-sub');
+  if (current){
+    phaseEl.firstChild.nodeValue = 'Stt ' + current.stt + ' — ' + current.name;
+    phaseSub.textContent = current.time;
+  } else if (now < d(TASKS[0].start)) {
+    phaseEl.firstChild.nodeValue = 'Chưa đến giai đoạn đầu tiên';
+  } else {
+    phaseEl.firstChild.nodeValue = 'Đã hoàn tất toàn bộ lộ trình';
+  }
+
+  // Hạn chót gần nhất
+  var nextT = null;
+  TASKS.forEach(function(t){
+    if (dEnd(t.end) >= now && (!nextT || dEnd(t.end) < dEnd(nextT.end))) nextT = t;
+  });
+  var ndEl = document.getElementById('next-deadline');
+  var ndSub = document.getElementById('next-deadline-sub');
+  if (nextT){
+    var days = Math.ceil((dEnd(nextT.end) - now) / 86400000);
+    ndEl.firstChild.nodeValue = fmt(nextT.end) + '/2026 — còn ' + days + ' ngày';
+    ndSub.textContent = 'Stt ' + nextT.stt + ': ' + nextT.name;
+  } else {
+    ndEl.firstChild.nodeValue = 'Không còn hạn chót';
+  }
+})();
+</script>
+</body>
+</html>
